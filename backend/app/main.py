@@ -202,15 +202,16 @@ def seed(db):
     db.commit()
 
 app = FastAPI(title="PayFlow Digital Wallet API", version="1.0.0")
-frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
-frontend_origins = [frontend_origin]
-if frontend_origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
-    frontend_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
-app.add_middleware(CORSMiddleware, allow_origins=frontend_origins,
+origins = [o.strip().rstrip("/") for o in os.getenv(
+    "FRONTEND_ORIGIN",
+    "http://localhost:5173,http://127.0.0.1:5173,https://payrole-app-front.vercel.app"
+).split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=origins,
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 @app.on_event("startup")
 def startup():
+    Base.metadata.create_all(bind=engine) 
     db = SessionLocal()
     try: seed(db)
     finally: db.close()

@@ -45,6 +45,7 @@ function routeForPath(path) {
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [profile, setProfile] = useState(null);
+  const [authLoading, setAuthLoading] = useState(() => Boolean(localStorage.getItem('token')));
   const [page, setPage] = useState(() => routeForPath(window.location.pathname)?.page || 'dashboard');
   const [data, setData] = useState(null);
   const [merchants, setMerchants] = useState([]);
@@ -110,11 +111,27 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (token) {
-      request('/auth/me', token)
-        .then(setProfile)
-        .catch(logout);
+    if (!token) {
+      setAuthLoading(false);
+      return undefined;
     }
+
+    let cancelled = false;
+    setAuthLoading(true);
+    request('/auth/me', token)
+      .then((authenticatedProfile) => {
+        if (!cancelled) setProfile(authenticatedProfile);
+      })
+      .catch(() => {
+        if (!cancelled) logout();
+      })
+      .finally(() => {
+        if (!cancelled) setAuthLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
 
   useEffect(() => {
@@ -160,6 +177,7 @@ export default function App() {
     setNotice('');
     setError('');
     setBusy(false);
+    setAuthLoading(false);
   }
 
   async function handleLogin(identifier, password) {
@@ -274,6 +292,10 @@ export default function App() {
       return <ReconciliationPage records={reconciliations} onRun={runReconciliation} />;
     }
     return null;
+  }
+
+  if (authLoading && !profile) {
+    return <main className="session-loading" role="status">Restoring your session…</main>;
   }
 
   if (!profile) {

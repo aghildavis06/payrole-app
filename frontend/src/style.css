@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 @import './features.css';
+.session-loading{min-height:100vh;display:grid;place-items:center;background:#f5f7fb;color:#718096;font-size:14px;font-weight:600}
 .login-customer{background:linear-gradient(90deg,#edf4ffdd,#f7f9fccc),url('/images/login-customer.svg') center/cover no-repeat!important}.login-customer .brand-mark{background:#2864d7;color:#fff}.login-customer .primary{background:#2864d7}
 .login-merchant{background:linear-gradient(90deg,#eefaf7dd,#f7faf9cc),url('/images/login-merchant.svg') center/cover no-repeat!important}.login-merchant .brand-mark{background:#14866a;color:#fff}.login-merchant .primary{background:#14866a}.login-merchant .primary:hover{background:#106c56}.login-merchant .role-switch button.chosen{border-color:#14866a;background:#e9f7f2;color:#117156}
 .login-admin{background:linear-gradient(90deg,#15243ddd,#314866aa),url('/images/login-admin.svg') center/cover no-repeat!important}.login-admin .login-card{background:#fafdff}.login-admin .brand-mark{background:#263b5a;color:#fff}.login-admin .primary{background:#263b5a}.login-admin .role-switch button.chosen{border-color:#263b5a;background:#edf1f7;color:#263b5a}
