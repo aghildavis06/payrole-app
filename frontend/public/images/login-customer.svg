@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="a" x1="120" y1="80" x2="1460" y2="920" gradientUnits="userSpaceOnUse"><stop stop-color="#D7E8FF"/><stop offset="1" stop-color="#A9C9F8"/></linearGradient>
+    <linearGradient id="b" x1="950" y1="240" x2="1340" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#DCEAFF"/></linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M0 0h1600v1000H0z"/>
+  <circle cx="1320" cy="160" r="240" fill="#fff" fill-opacity=".26"/>
+  <circle cx="250" cy="850" r="370" fill="#fff" fill-opacity=".2"/>
+  <path d="M0 700c260-80 420-40 630 45s448 117 970-85v340H0V700Z" fill="#fff" fill-opacity=".32"/>
+  <g transform="rotate(-12 1150 500)">
+    <rect x="920" y="302" width="430" height="330" rx="38" fill="#3776D8" fill-opacity=".16"/>
+    <rect x="950" y="275" width="430" height="330" rx="38" fill="url(#b)"/>
+    <rect x="950" y="344" width="430" height="82" fill="#2864D7"/>
+    <rect x="1000" y="482" width="126" height="18" rx="9" fill="#9AB9E9"/>
+    <rect x="1000" y="520" width="218" height="13" rx="6.5" fill="#D1DFF2"/>
+    <circle cx="1300" cy="520" r="25" fill="#B5CEF2"/>
+  </g>
+  <circle cx="820" cy="245" r="8" fill="#fff" fill-opacity=".8"/>
+  <circle cx="1460" cy="760" r="12" fill="#fff" fill-opacity=".7"/>
+</svg>
