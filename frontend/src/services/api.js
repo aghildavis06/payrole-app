@@ -1,6 +1,6 @@
-const API =
-  import.meta.env.VITE_API_URL ||
-  `${window.location.protocol}//${window.location.hostname}:8000/api`;
+const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
+const apiBaseUrl = configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:8000`;
+const API = apiBaseUrl.endsWith('/api') ? apiBaseUrl : `${apiBaseUrl}/api`;
 
 async function parseResponse(response) {
   const data = await response.json().catch(() => ({ detail: 'Unexpected server response' }));
